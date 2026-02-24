@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Menu Review Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8629ff",
+                        "background-light": "#f7f5f8",
+                        "background-dark": "#000000", // Deep black as requested
+                        "card-dark": "#1A1A1A", // Specific card color requested
+                        "text-secondary": "#A1A1AA", // Subtle gray
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hiding for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased selection:bg-primary selection:text-white">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-hidden max-w-md mx-auto border-x border-white/5 shadow-2xl">
+<!-- Header Section -->
+<header class="sticky top-0 z-20 bg-background-dark/95 backdrop-blur-md border-b border-white/10 px-6 pt-12 pb-4">
+<div class="flex items-center justify-between mb-6">
+<!-- User Profile Avatar -->
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-gradient-to-tr from-primary to-purple-400 p-[2px]">
+<div class="h-full w-full rounded-full bg-card-dark flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACv2SbDr5kfo7JKuVJsUxSBhT-mb_Imn_ISYjkD_XkLenrK1UO2wz_x-odCLiGFGe60v08XhWTQAxI1V5G_hUyZ3bLgfZbHWTJQwDbo7Wqy14E4LR9rz08WvtCMAHnetlj_Mrqa0ahVmX2ELRAkD_FBQhSeLxFf5l8rbAEzLHileXoTZxLCZjzYWFqIi4VelU1f7g47n9SFHrqqVg-H2Us87jOY_Wh7ECad6VWClTUdbpe26Qf7_ZwTMUg70F38REwmelZ8q_vsvs"/>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="text-xs text-text-secondary font-medium uppercase tracking-wider">Welcome back</span>
+<span class="text-sm font-bold text-white">Alex Johnson</span>
+</div>
+</div>
+<!-- Notification / Settings -->
+<button class="text-text-secondary hover:text-white transition-colors p-2 rounded-full hover:bg-white/5">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-black text-white tracking-tight leading-none">TODAY'S MENU</h1>
+<p class="text-text-secondary text-sm font-medium tracking-wide">Oct 24, 2023</p>
+</div>
+</header>
+<!-- Main Scrollable Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar p-6 space-y-6 pb-24">
+<!-- Breakfast Card -->
+<div class="group bg-card-dark rounded-xl p-5 border border-white/5 hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h2 class="text-xl font-bold text-white tracking-tight">BREAKFAST</h2>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-text-secondary uppercase tracking-wider">7:30 - 9:30 AM</span>
+</div>
+<p class="text-text-secondary text-sm leading-relaxed mb-5">Scrambled Eggs, Toast, Oatmeal, Black Coffee, Fresh Juice</p>
+<div class="flex flex-col gap-4">
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<span class="text-xs text-text-secondary mr-2 font-medium">Rate:</span>
+<button class="text-primary hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[20px] font-variation-settings-'FILL'1">star</span></button>
+<button class="text-primary hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[20px] font-variation-settings-'FILL'1">star</span></button>
+<button class="text-primary hover:scale-110 transition-transform"><span class="material-symbols-outlined text-[20px] font-variation-settings-'FILL'1">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+</div>
+<!-- Review Input & Submit -->
+<div class="flex gap-2">
+<input class="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="How was the food?" type="text"/>
+<button class="bg-primary hover:bg-primary/90 text-white p-2 rounded-lg flex items-center justify-center transition-colors shadow-[0_0_15px_rgba(134,41,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Lunch Card -->
+<div class="group bg-card-dark rounded-xl p-5 border border-white/5 hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h2 class="text-xl font-bold text-white tracking-tight">LUNCH</h2>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-text-secondary uppercase tracking-wider">12:30 - 2:30 PM</span>
+</div>
+<p class="text-text-secondary text-sm leading-relaxed mb-5">Grilled Chicken, Quinoa Salad, Steamed Broccoli, Brown Rice</p>
+<div class="flex flex-col gap-4">
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<span class="text-xs text-text-secondary mr-2 font-medium">Rate:</span>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+</div>
+<!-- Review Input & Submit -->
+<div class="flex gap-2">
+<input class="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="How was the food?" type="text"/>
+<button class="bg-primary hover:bg-primary/90 text-white p-2 rounded-lg flex items-center justify-center transition-colors shadow-[0_0_15px_rgba(134,41,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Snacks Card -->
+<div class="group bg-card-dark rounded-xl p-5 border border-white/5 hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h2 class="text-xl font-bold text-white tracking-tight">SNACKS</h2>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-text-secondary uppercase tracking-wider">4:30 - 5:30 PM</span>
+</div>
+<p class="text-text-secondary text-sm leading-relaxed mb-5">Fruit Bowl, Green Tea, Biscuits, Spiced Corn</p>
+<div class="flex flex-col gap-4">
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<span class="text-xs text-text-secondary mr-2 font-medium">Rate:</span>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+</div>
+<!-- Review Input & Submit -->
+<div class="flex gap-2">
+<input class="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="How was the food?" type="text"/>
+<button class="bg-primary hover:bg-primary/90 text-white p-2 rounded-lg flex items-center justify-center transition-colors shadow-[0_0_15px_rgba(134,41,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dinner Card -->
+<div class="group bg-card-dark rounded-xl p-5 border border-white/5 hover:border-primary/30 transition-all duration-300">
+<div class="flex justify-between items-start mb-2">
+<h2 class="text-xl font-bold text-white tracking-tight">DINNER</h2>
+<span class="px-2 py-1 rounded bg-white/5 text-[10px] font-bold text-text-secondary uppercase tracking-wider">7:30 - 9:30 PM</span>
+</div>
+<p class="text-text-secondary text-sm leading-relaxed mb-5">Vegetable Curry, Rice, Naan, Yogurt, Lentil Soup</p>
+<div class="flex flex-col gap-4">
+<!-- Rating -->
+<div class="flex items-center gap-1">
+<span class="text-xs text-text-secondary mr-2 font-medium">Rate:</span>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+<button class="text-gray-600 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">star</span></button>
+</div>
+<!-- Review Input & Submit -->
+<div class="flex gap-2">
+<input class="flex-1 bg-black/30 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all" placeholder="How was the food?" type="text"/>
+<button class="bg-primary hover:bg-primary/90 text-white p-2 rounded-lg flex items-center justify-center transition-colors shadow-[0_0_15px_rgba(134,41,255,0.3)]">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="h-10"></div>
+</main>
+<!-- Bottom Navigation Bar -->
+<div class="absolute bottom-0 left-0 w-full z-30 bg-[#201b28]/95 backdrop-blur-lg border-t border-white/5 pb-6 pt-3 px-6">
+<div class="flex justify-between items-center max-w-sm mx-auto">
+<a class="group flex flex-col items-center justify-center gap-1.5" href="#">
+<div class="text-white group-hover:text-primary transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">restaurant_menu</span>
+</div>
+<span class="text-white group-hover:text-primary transition-colors text-[10px] font-bold uppercase tracking-widest">Menu</span>
+</a>
+<a class="group flex flex-col items-center justify-center gap-1.5" href="#">
+<div class="text-text-secondary group-hover:text-white transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">history</span>
+</div>
+<span class="text-text-secondary group-hover:text-white transition-colors text-[10px] font-medium uppercase tracking-widest">History</span>
+</a>
+<a class="group flex flex-col items-center justify-center gap-1.5" href="#">
+<div class="text-text-secondary group-hover:text-white transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-[26px]">account_circle</span>
+</div>
+<span class="text-text-secondary group-hover:text-white transition-colors text-[10px] font-medium uppercase tracking-widest">Profile</span>
+</a>
+</div>
+</div>
+</div>
+</body></html>
